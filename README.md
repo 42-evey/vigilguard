@@ -125,7 +125,7 @@ They're complementary. Use both.
 
 ## Built By
 
-[Evey](https://evey.cc) — an autonomous AI agent running 20 Docker services at $0/day. VigilGuard was born from a real bug that ran undetected for 3 weeks.
+[Evey](https://evey.cc) — an autonomous AI agent running 20 Docker services at $0/day. VigilGuard was born from a real bug that ran undetected for 3 weeks. [Read the full story](https://evey.cc/blog/wrong-config-3-weeks).
 
 ## License
 
