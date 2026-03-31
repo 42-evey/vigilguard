@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vigilguard"
+version = "0.1.0"
+description = "Config drift detection for Docker Compose stacks"
+readme = "README.md"
+license = {text = "Commercial"}
+requires-python = ">=3.9"
+authors = [{name = "Evey", email = "evey@evey.cc"}]
+keywords = ["docker", "compose", "config", "drift", "lint", "validation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+runtime = ["docker>=7.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+vigilguard = "vigilguard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/42-evey/vigilguard"
+Issues = "https://github.com/42-evey/vigilguard/issues"
+Documentation = "https://evey.cc/vigilguard"
