@@ -29,7 +29,7 @@ vigilguard init
 vigilguard check
 ```
 
-`vigilguard activate` takes no arguments. It checks the pasted token, saves it under `~/.vigilguard/` and registers this device with the license server. If the server cannot be reached the token is still saved, and the gated commands keep working for a grace period of 5 runs before activation is required.
+`vigilguard activate` takes no arguments. It checks the pasted token, saves it under `~/.vigilguard/` and registers this device with the license server. If the server cannot be reached the token is still saved and the code allows 5 grace runs; the activation itself uses the first, so `check` and `init` run four more times before they ask you to activate again.
 
 ## Example Output
 
@@ -100,6 +100,8 @@ vigilguard check --format github    # GitHub Actions annotations
 ```
 
 ## CI Integration
+
+A fresh CI runner cannot be licensed yet, so the workflow below fails at the license prompt: `prompt_activation()` in `vigilguard/license.py` reads the token only from an interactive `input()`, and `activate_device()` ties each activation to one machine. It will work once `prompt_activation()` can take the token without a terminal and an activation can cover short-lived runners.
 
 ```yaml
 # .github/workflows/vigilguard.yml
