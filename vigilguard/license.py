@@ -148,6 +148,20 @@ def _verify_ed25519(message: bytes, signature: bytes, public_key_bytes: bytes) -
     return False
 
 
+def _ed25519_available() -> bool:
+    """True if one of the libraries _verify_ed25519 uses can be imported."""
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey  # noqa: F401
+        return True
+    except ImportError:
+        pass
+    try:
+        from nacl.signing import VerifyKey  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
 def verify_token(token: str) -> dict | None:
     """Verify a signed license token. Returns payload dict or None."""
     try:
@@ -343,6 +357,12 @@ def activate(token: str) -> bool:
 
 def prompt_activation(product: str) -> bool:
     """Prompt user to enter and activate a license token."""
+    if not _ed25519_available():
+        # No token can be verified without one of these, so "Invalid token" would be untrue.
+        raise SystemExit(
+            f"{product} cannot verify license tokens: neither 'cryptography' nor 'PyNaCl' is installed.\n"
+            "Install one and run the command again:  pip install cryptography"
+        )
     print(f"{product} requires a license.")
     print("Purchase at: https://evey.cc/shop")
     print()
