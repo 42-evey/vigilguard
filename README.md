@@ -14,7 +14,7 @@ No monitoring caught it. No linter flagged it. The config was valid YAML, valid 
 
 ## Quick Start
 
-VigilGuard needs a license to run. `vigilguard check` and `vigilguard init` both ask for a license token before doing anything and exit with status 1 without a valid one. Only `vigilguard activate` and the help output (`vigilguard --help`, or `vigilguard` with no command) run unlicensed. Licenses are sold at https://evey.cc/vigilguard; the terms are in [LICENSE](LICENSE).
+VigilGuard needs a license to run. `vigilguard check` and `vigilguard init` both ask for a license token before doing anything and exit with status 1 without a valid one. Only `vigilguard activate` and the help output (`vigilguard --help`, or `vigilguard` with no command) run unlicensed. Licenses are sold at https://evey.cc/shop; the terms are in [LICENSE](LICENSE).
 
 ```bash
 pip install vigilguard
@@ -137,4 +137,4 @@ They're complementary. Use both.
 ## License
 
 Commercial. See LICENSE for terms.
-Purchase at: https://evey.cc/vigilguard
+Purchase at: https://evey.cc/shop

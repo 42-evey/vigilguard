@@ -33,4 +33,4 @@ vigilguard = "vigilguard.cli:main"
 [project.urls]
 Homepage = "https://github.com/42-evey/vigilguard"
 Issues = "https://github.com/42-evey/vigilguard/issues"
-Documentation = "https://evey.cc/vigilguard"
+Documentation = "https://evey.cc/shop"
